@@ -1,281 +1,502 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>I&M Bank Widget</title>
-</head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I&M Bank Widget</title>
+    <style>
 
-<body style="font-family:Lato,Arial,sans-serif;background:#f5f5f5;padding:20px;margin:0;box-sizing:border-box;">
+    
+        @import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap');
 
-<div class="container" style="max-width:800px;margin:0 auto;padding:40px; font-family: Lato, sans-serif;">
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-  <!-- Header -->
-  <div class="header">
-    <div class="logo" style="
-      background:linear-gradient(90.76deg,rgba(255,255,255,.76) 25.99%,rgba(255,255,255,0) 45.19%,rgba(0,152,167,.78) 73.32%,#0033A1 97.33%);
-      padding:10px 20px;">
-      <img src="./assets/im-logo1.png" alt="" width="139" height="40" class="logo-image" style="object-fit:cover;">
-    </div>
-  </div>
+        body {
+            font-family: "Lato", sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
 
-  <!-- Main -->
-  <div class="right-left-wrapper" style="
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:20px;
-    background:#fff;
-    padding:20px 10px;
-    margin-top:10px;
-  ">
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+              padding: 40px;
+        }
+        .right-left-wrapper{
+              display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: white;
+         
+            
+                    
+            gap: 20px;
+            
+            border-top-width: 1px;
+            padding-top: 20px;
+            padding-bottom: 20px;
+            padding-left: 10px;
+                padding-right: 10px;
 
-    <!-- LEFT -->
-    <div class="left-section" style="
-      position:relative;
-      display:flex;
-      flex-direction:column;
-      justify-content:flex-end;
-      min-height:405px;
-      background:url('./assets/i&m.jpg') center/cover no-repeat;
-    ">
+        }
 
-      <!-- Overlay -->
-      <div style="
-        position:absolute;
-        inset:0;
-        background:linear-gradient(180deg,rgba(0,0,0,0) 25%,rgba(0,0,0,.06) 50%,#000);
-        z-index:0;
-      "></div>
+        @media (max-width: 600px) {
+            .right-left-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .container{
+                padding: 0px;
+            }
+            .left-section{
+                min-height: 300px!important;
+            }
+        }
 
-      <!-- Play Button -->
-      <div class="video-container" id="videoTrigger" style="
-        position:absolute;
-        top:50%;
-        left:50%;
-        transform:translate(-50%,-50%);
-        width:100%;
-        z-index:1;
-        display:flex;
-        justify-content:center;
-        cursor:pointer;
-      ">
-        <div class="play-button" style="
-          width:50px;
-          height:50px;
-          background:#ff4444;
-          border-radius:50%;
-          display:flex;
-          align-items:center;
-          justify-content:center;
-          box-shadow:0 4px 20px rgba(255,68,68,.4);
-        ">
-          <div style="
-            width:0;height:0;
-            border-left:25px solid #fff;
-            border-top:15px solid transparent;
-            border-bottom:15px solid transparent;
-            margin-left:5px;
-          "></div>
-        </div>
-      </div>
-
-      <!-- Title -->
-      <div class="video-title" style="
-        color:#fff;
-        font-size:20px;
-        font-weight:500;
-        text-decoration:underline;
-        padding:30px 10px;
-        z-index:1;
-      ">
-        Menya ibyerekeye Karame ya I&M Bank (Rwanda) Plc.
-      </div>
-
-      <!-- Lightbox -->
-      <div class="lightbox" id="videoLightbox" style="
-        display:none;
-        position:fixed;
-        inset:0;
-        background:rgba(0,0,0,.8);
-        z-index:1000;
-        align-items:center;
-        justify-content:center;
-      ">
-        <div class="lightbox-content" style="
-          position:relative;
-          max-width:900px;
-          width:90%;
-          background:#000;
-          border-radius:8px;
-        ">
-
-          <span class="lightbox-close" id="closeLightbox" style="
-            position:absolute;
-            top:20px;
-            right:20px;
-            width:50px;
-            height:50px;
-            background:rgba(0,0,0,.5);
-            color:#fff;
-            font-size:32px;
-            display:flex;
-            align-items:center;
-            justify-content:center;
-            border-radius:50%;
-            cursor:pointer;
-            z-index:2;
-          ">&times;</span>
-
-          <iframe
-            id="youtubeFrame"
-            src="https://www.youtube.com/embed/ifzw9LoKKOA"
-            style="width:100%;height:50vh;border:none;display:block;"
-            allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
-
-        </div>
-      </div>
-    </div>
-
-    <!-- RIGHT -->
-    <div class="right-section" style="
-      display:flex;
-      flex-direction:column;
-      gap:20px;
-      padding:10px;
-      max-height:405px;
-      overflow-y:auto;
-    ">
-
-      <!-- News Item -->
-      <div class="news-item" style="display:flex;gap:20px;border-bottom:1px solid #66666638;padding-bottom:6px;">
-        <div class="news-content" style="flex:1;">
-          <div class="news-title" style="padding-bottom: 10px;">
-            <a href="https://igihe.com/amakuru/muri-afurika/u-rwanda/article/i-m-bank-rwanda-yungutse-miliyari-11-6-frw-mu-mezi-atandatu"
-               target="_blank"
-               style="text-decoration:none;color:#161616;font-size:12px;font-weight:500;line-height:1em; font-family: Lato, sans-serif;">
-              I&M Bank Rwanda yungutse miliyari 11,6 Frw mu mezi atandatu
-            </a>
-          </div>
-          <div class="news-date" style="font-size:10px;color:#8A8A8A;">Aug 20, 2025</div>
-        </div>
-        <a href="https://igihe.com/amakuru/muri-afurika/u-rwanda/article/i-m-bank-rwanda-yungutse-miliyari-11-6-frw-mu-mezi-atandatu">
-            <img src="./assets/I&M-image1.jpg" width="130" height="75" style="object-fit:cover;">
-        </a>
-        
-      </div>
-
-        <!-- News Item -->
-     <div class="news-item" style="display:flex;gap:20px;border-bottom:1px solid #66666638;padding-bottom:6px;">
-        <div class="news-content" style="flex:1;">
-          <div class="news-title" style="padding-bottom: 10px;">
-            <a href="https://www.igihe.com/ubukungu/amabanki/article/i-m-bank-rwanda-yijeje-abanyarwanda-baba-muri-amerika-kubafasha-kubaka-no"
-               target="_blank"
-               style="text-decoration:none;color:#161616;font-size:12px;font-weight:500;line-height:1em; font-family: Lato, sans-serif;">
-              I&M Bank Rwanda yijeje Abanyarwanda baba muri Amerika kubafasha kubaka no guteza ...            </a>
-          </div>
-          <div class="news-date" style="font-size:10px;color:#8A8A8A;">July 06, 2025</div>
-        </div>
-        <a href="https://www.igihe.com/ubukungu/amabanki/article/i-m-bank-rwanda-yijeje-abanyarwanda-baba-muri-amerika-kubafasha-kubaka-no" target="_blank">
-            <img src="./assets/I&M-image2.jpg" width="130" height="75" style="object-fit:cover;">
-        </a>
-        
-      </div>
-
-
-       <!-- News Item -->
-       <div class="news-item" style="display:flex;gap:20px;border-bottom:1px solid #66666638;padding-bottom:6px;">
-        <div class="news-content" style="flex:1;">
-          <div class="news-title" style="padding-bottom: 10px;">
-            <a href="https://www.igihe.com/amakuru/muri-afurika/u-rwanda/article/i-m-bank-rwanda-plc-na-un-bagiranye-amasezerano-yo-guteza-imbere-amavuriro-y"
-               target="_blank"
-               style="text-decoration:none;color:#161616;font-size:12px;font-weight:500;line-height:1em; font-family: Lato, sans-serif;">
-               I&M Bank Rwanda Plc na Loni byinjiye mu bufatanye buzateza imbere amavuriro y’ibanze 
-            </a>
-          </div>
-          <div class="news-date" style="font-size:10px;color:#8A8A8A;">Aug 15, 2025</div>
-        </div>
-        <a href="https://www.igihe.com/amakuru/muri-afurika/u-rwanda/article/i-m-bank-rwanda-plc-na-un-bagiranye-amasezerano-yo-guteza-imbere-amavuriro-y" target="_blank">
-            <img src="./assets/I&M-image3.jpg" width="130" height="75" style="object-fit:cover;">
-        </a>
-        
-      </div>
-      
-
-      <!-- News Item -->
-
-      <div class="news-item" style="display:flex;gap:20px;border-bottom:1px solid #66666638;padding-bottom:6px;">
-        <div class="news-content" style="flex:1;">
-          <div class="news-title" style="padding-bottom: 10px;">
-            <a href="https://mobile.igihe.com/amakuru/muri-afurika/u-rwanda/article/ryoshya-iwawe-muri-serivisi-i-m-bank-rwanda-yegereje-abitabira-expo2025"
-               target="_blank"
-               style="text-decoration:none;color:#161616;font-size:12px;font-weight:500;line-height:1em; font-family: Lato, sans-serif;">
-               Ryoshya Iwawe’ muri serivisi I&M Bank Rwanda yegereje abitabira Expo2025
-            </a>
-          </div>
-          <div class="news-date" style="font-size:10px;color:#8A8A8A;">Aug 07, 2025</div>
-        </div>
-        <a href="https://mobile.igihe.com/amakuru/muri-afurika/u-rwanda/article/ryoshya-iwawe-muri-serivisi-i-m-bank-rwanda-yegereje-abitabira-expo2025" target="_blank">
-            <img src="./assets/I&M-image4.jpg" width="130" height="75" style="object-fit:cover;">
-        </a>
-        
-      </div>
+         .logo-image{
+            object-fit: cover;
+         }
+         .logo{
+            background: linear-gradient(90.76deg, rgba(255, 255, 255, 0.76) 25.99%, rgba(255, 255, 255, 0) 45.19%, rgba(0, 152, 167, 0.78) 73.32%, #0033A1 97.33%);
   
-     <!-- News Item -->
-      <div class="news-item" style="display:flex;gap:20px;border-bottom:1px solid #66666638;padding-bottom:6px;">
-        <div class="news-content" style="flex:1;">
-          <div class="news-title" style="padding-bottom: 10px;">
-            <a href="https://mobile.igihe.com/amakuru/article/abari-mu-rwego-rw-uburezi-beretswe-amahirwe-ari-muri-i-m-bank-rwanda"
-               target="_blank"
-               style="text-decoration:none;color:#161616;font-size:12px;font-weight:500;line-height:1em; font-family: Lato, sans-serif;">
-              Abari mu rwego rw’uburezi beretswe amahirwe ari muri I&M Bank Rwanda
-            </a>
-          </div>
-          <div class="news-date" style="font-size:10px;color:#8A8A8A;">Aug 11, 2025</div>
-        </div>
-        <a href="https://mobile.igihe.com/amakuru/article/abari-mu-rwego-rw-uburezi-beretswe-amahirwe-ari-muri-i-m-bank-rwanda" target="_blank">
-             <img src="./assets/I&M-image-5.jpg" width="130" height="75" style="object-fit:cover;">
-        </a>
+            border-top-width: 2.5px;
+            padding-top: 10px;
+            padding-right: 20px;
+            padding-bottom: 10px;
+            padding-left: 20px;
+
+         }
+
+        .left-section {
+            display: flex;
+            min-height: 405px;
+            position: relative;
+            flex-direction: column;
+            justify-content: end;
+             background-repeat: no-repeat;
+             background-position: center center;
+             background-size: cover;
+            background-image: url('./assets/i&m.jpg');
+            /* aspect-ratio: 1; */
+            /* padding: ; */
+        }
+        .left-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0) 25%, rgba(0, 0, 0, 0.06) 50%, #000000 100%);
+      
+          }
+
+        .video-container {
+            position: absolute;
+            width: 100%;
+            top: 50%;
+            z-index: 999;
+            left: 50%;
+            transform: translate(-50%, -50%);
+                        
+             
+           
+        }
+
+        .play-button {
+            width: 50px;
+            height: 50px;
+            background-color: #ff4444;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 20px rgba(255, 68, 68, 0.4);
+        }
+
+        .play-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(255, 68, 68, 0.6);
+        }
+
+        .play-button::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 25px solid white;
+            border-top: 15px solid transparent;
+            border-bottom: 15px solid transparent;
+            margin-left: 5px;
+        }
+
        
-      </div>
-      
+        .video-title {
+            color: white;
+            font-size: 20px;
+            font-weight: 500;
+            line-height: 1.4;
+            font-family: "Lato", sans-serif;
+            text-decoration: underline;
+          
+            padding-top: 30px;
+            padding-right: 10px;
+            padding-bottom: 30px;
+            padding-left: 10px;
+            gap: 10px;
+            
+            z-index: 1;
 
-      
+        }
 
+        .right-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 10px;
+            overflow-y: scroll;
+            max-height: 405px;
+        }
+
+         .right-section::-webkit-scrollbar {
+            width: 6px;
+            }
+
+            /* Track */
+            .right-section::-webkit-scrollbar-track {
+            box-shadow: inset 0 0 5px #E7F6F7; 
+            border-radius: 10px;
+            }
+            
+            /* Handle */
+            .right-section::-webkit-scrollbar-thumb {
+            background: #0098A7; 
+            border-radius: 10px;
+            }
+
+            /* Handle on hover */
+            .right-section::-webkit-scrollbar-thumb:hover {
+            background: #0033A1; 
+            }
+
+        .news-item {
+            display: flex;
+            gap: 20px;
+            padding-bottom: 3px;
+            
+            
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            cursor: pointer;
+            border-bottom: 0.5px solid #66666638
+        }
+
+
+        .news-image {
+           
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .news-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+         .news-title {
+            margin-bottom: 5px;
+         }
+        .news-title a{
+            text-decoration: none;
+            font-weight: 600;
+            color: #161616;
+            line-height: 1.4;
+            
+            font-family: "Lato", sans-serif;
+                font-weight: 500;
+                font-style: Medium;
+                font-size: 12px;
+
+                line-height: 1em;
+                letter-spacing: -0.4px;
+                vertical-align: middle;
+
+        }
+
+        .news-date {
+            font-size: 10px;
+            color: #8A8A8A;
+            font-family: "Lato", sans-serif;
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .lightbox.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-content {
+            position: relative;
+            /* width: 90%; */
+            max-width: 900px;
+            max-height: 90vh;
+            background: #000;
+            border-radius: 8px;
+            overflow: hidden;
+            animation: slideUp 0.3s ease;
+        }
+
+        .lightbox video {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 32px;
+            color: white;
+            cursor: pointer;
+            background: rgba(0, 0, 0, 0.5);
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.3s ease;
+            z-index: 1001;
+        }
+
+        .lightbox-close:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .karame-text {
+                font-size: 36px;
+            }
+
+            .video-title {
+                font-size: 16px;
+            }
+
+            .news-item {
+                padding: 12px;
+            }
+
+            .news-image {
+                width: 80px;
+                height: 65px;
+            }
+
+            .news-title {
+                font-size: 13px;
+            }
+
+            .lightbox-close {
+                top: 10px;
+                right: 10px;
+                width: 40px;
+                height: 40px;
+                font-size: 24px;
+            }
+        }
+        .video-player-fromyoutbe{
+          width: 50vw!important;
+          height: 50vh!important;
+        }
+
+
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <img src="./assets/im-logo1.png" alt="" width="139px" height="40px" class="logo-image">
+            </div>
+        </div>
+        <div class="right-left-wrapper">
+            <!-- Left Section - Video -->
+            <div class="left-section">
+                <div class="video-container" id="videoTrigger">
+                    <div style="z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                        <!-- <div class="karame-text">KARAME</div> -->
+                        <div class="play-button"></div>
+                    </div>
+                   
+                </div>
+                <div class="video-title ">
+                    Menya ibyerekeye Karame ya I&M Bank (Rwanda) Plc.
+                </div>
+
+
+
+                <!-- Lightbox -->
+                <div class="lightbox" id="videoLightbox">
+                    <div class="lightbox-content">
+                        <span class="lightbox-close" id="closeLightbox">&times;</span>
+                        <!-- <video controls>
+                            <source src="https://www.youtube.com/embed/ifzw9LoKKOA" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video> -->
+                         <iframe 
+                                className="video-player-fromyoutbe"
+                                style="width:50vw; height:50vh; border:none; display:block; margin:0 auto;"
+                                src="https://www.youtube.com/embed/ifzw9LoKKOA?controls=1&modestbranding=1&showinfo=0&rel=0&fs=0"
+
+                                frameBorder="0" 
+                                allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" 
+                                allowFullScreen
+                                title="YouTube Video"
+                            >
+                            </iframe>
+                            
+                    </div>
+                </div>
+            </div>
+
+           
+
+            <!-- Right Section - News List -->
+            <div class="right-section">
+                <div class="news-item"> 
+                    <div class="news-content">
+                        <div class="news-title"> <a href="https://igihe.com/amakuru/muri-afurika/u-rwanda/article/i-m-bank-rwanda-yungutse-miliyari-11-6-frw-mu-mezi-atandatu" target="_blank">I&M Bank Rwanda yungutse miliyari 11,6 Frw mu mezi atandatu</a> </div>
+                        <div class="news-date">Aug 11, 2025</div>
+                    </div>
+
+                    <a href="https://igihe.com/amakuru/muri-afurika/u-rwanda/article/i-m-bank-rwanda-yungutse-miliyari-11-6-frw-mu-mezi-atandatu" target="_blank"><img src="./assets/I&M-image1.jpg" alt="News 1" class="news-image" width="130px" height="75px"></a>
+                   
+                </div>
+                 <div class="news-item"> 
+                    <div class="news-content">
+                        <div class="news-title"> <a href="https://www.igihe.com/ubukungu/amabanki/article/i-m-bank-rwanda-yijeje-abanyarwanda-baba-muri-amerika-kubafasha-kubaka-no" target="_blank">&M Bank Mulls Stronger Market Presence after 45% Half-year Profit</a> </div>
+                        <div class="news-date">Aug 11, 2025</div>
+                    </div>
+
+                    <a href="https://www.igihe.com/ubukungu/amabanki/article/i-m-bank-rwanda-yijeje-abanyarwanda-baba-muri-amerika-kubafasha-kubaka-no" target="_blank">
+                        <img src="./assets/I&M-image2.jpg" alt="News 1" class="news-image" width="130px" height="75px">
+                    </a>
+
+                   
+                </div>
+                 <div class="news-item"> 
+                    <div class="news-content">
+                        <div class="news-title"> <a href="https://www.igihe.com/amakuru/muri-afurika/u-rwanda/article/i-m-bank-rwanda-plc-na-un-bagiranye-amasezerano-yo-guteza-imbere-amavuriro-y" target="_blank">&M Bank Mulls Stronger Market Presence after 45% Half-year Profit</a> </div>
+                        <div class="news-date">Aug 11, 2025</div>
+                    </div>
+                    <a href="https://www.igihe.com/amakuru/muri-afurika/u-rwanda/article/i-m-bank-rwanda-plc-na-un-bagiranye-amasezerano-yo-guteza-imbere-amavuriro-y" target="_blank">
+                       <img src="./assets/I&M-image3.jpg" alt="News 1" class="news-image" width="130px" height="75px">
+
+                    </a>
+                   
+                </div>
+                 <div class="news-item"> 
+                    <div class="news-content">
+                        <div class="news-title"> <a href="https://mobile.igihe.com/amakuru/muri-afurika/u-rwanda/article/ryoshya-iwawe-muri-serivisi-i-m-bank-rwanda-yegereje-abitabira-expo2025" target="_blank">&M Bank Mulls Stronger Market Presence after 45% Half-year Profit</a> </div>
+                        <div class="news-date">Aug 11, 2025</div>
+                    </div>
+                    <a href="https://mobile.igihe.com/amakuru/muri-afurika/u-rwanda/article/ryoshya-iwawe-muri-serivisi-i-m-bank-rwanda-yegereje-abitabira-expo2025" target="_blank">
+                        <img src="./assets/I&M-image4.jpg" alt="News 1" class="news-image" width="130px" height="75px">
+                    </a>
+                    
+                   
+                </div>
+                 <div class="news-item"> 
+                    <div class="news-content">
+                        <div class="news-title"> <a href="https://mobile.igihe.com/amakuru/article/abari-mu-rwego-rw-uburezi-beretswe-amahirwe-ari-muri-i-m-bank-rwanda" target="_blank">&M Bank Mulls Stronger Market Presence after 45% Half-year Profit</a> </div>
+                        <div class="news-date">Aug 11, 2025</div>
+                    </div>
+
+                    <a href="https://mobile.igihe.com/amakuru/article/abari-mu-rwego-rw-uburezi-beretswe-amahirwe-ari-muri-i-m-bank-rwanda" target="_blank">
+                         <img src="./assets/I&M-image-5.jpg" alt="News 1" class="news-image" width="130px" height="75px">
+
+                    </a>
+                   
+                </div>
+
+                
+            </div>
+        </div>
+        
     </div>
-  </div>
-</div>
 
-<script>
-  const videoTrigger = document.getElementById('videoTrigger');
-  const lightbox = document.getElementById('videoLightbox');
-  const closeLightbox = document.getElementById('closeLightbox');
-  const iframe = document.getElementById('youtubeFrame');
-  const iframeSrc = iframe.src;
+    <script>
+        const videoTrigger = document.getElementById('videoTrigger');
+        const lightbox = document.getElementById('videoLightbox');
+        const closeLightbox = document.getElementById('closeLightbox');
+        const video = lightbox.querySelector('video');
 
-  videoTrigger.addEventListener('click', () => {
-    lightbox.style.display = 'flex';
-    iframe.src = iframeSrc + '?autoplay=1';
-  });
+        // Open lightbox on click
+        videoTrigger.addEventListener('click', () => {
+            lightbox.classList.add('active');
+        });
 
-  function closeVideo() {
-    lightbox.style.display = 'none';
-    iframe.src = iframeSrc;
-  }
+        // Close lightbox
+        closeLightbox.addEventListener('click', () => {
+            lightbox.classList.remove('active');
+            video.pause();
+        });
 
-  closeLightbox.addEventListener('click', closeVideo);
+        // Close lightbox when clicking outside the video
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                lightbox.classList.remove('active');
+                video.pause();
+            }
+        });
 
-  lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) closeVideo();
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && lightbox.style.display === 'flex') {
-      closeVideo();
-    }
-  });
-</script>
-
-</body>
-</html>
+        // Close with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+                lightbox.classList.remove('active');
+                video.pause();
+            }
+        });
+    </script>
